@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#02090d">
+<title>SEDRA — A Tree Built by Friends</title>
+<style>
+:root{--cyan:#70efff;--mint:#8affc7;--gold:#ffe5a0;--ink:#02090d;--panel:rgba(7,25,31,.76)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#020608;color:#eaffff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(0,119,105,.16),transparent 43%),radial-gradient(ellipse at 50% 100%,rgba(0,181,210,.10),transparent 50%),linear-gradient(#020608,#031016 60%,#020608)}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px clamp(16px,5vw,64px)}
+.brand{font-size:15px;letter-spacing:.34em;color:var(--cyan);font-weight:800;text-shadow:0 0 18px #36dffb}
+.pill{border:1px solid rgba(112,239,255,.3);background:rgba(4,25,32,.55);color:#dffaff;border-radius:999px;padding:10px 15px;font-size:12px;}
+main{width:min(1050px,100%);margin:auto;padding:0 18px 70px}
+.hero{text-align:center;padding:12px 0 0}
+.eyebrow{font-size:11px;letter-spacing:.34em;color:#9bdce5;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(40px,8vw,82px);letter-spacing:.12em;margin:12px 0 4px;color:#eaffff;text-shadow:0 0 22px rgba(94,233,255,.45)}
+.sub{color:#a7c7cc;font-size:14px;letter-spacing:.04em;margin:0}
+.tree-wrap{height:min(68vh,680px);min-height:420px;position:relative;margin:0 auto;max-width:900px}
+#tree{width:100%;height:100%;display:block}
+.tree-caption{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#8ddfe8;font-size:10px;letter-spacing:.32em;text-transform:uppercase;pointer-events:none}
+.foundation{text-align:center;margin:-2px auto 42px;max-width:680px;padding:0 14px}
+.foundation h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(23px,4vw,34px);color:#eaffff;margin:0 0 12px}
+.foundation p{color:#a8c4c9;line-height:1.8;margin:0;font-size:14px}
+.foundation .founder{color:var(--gold);letter-spacing:.22em;font-size:11px;margin-top:18px}
+.stats{display:flex;justify-content:center;gap:30px;margin:24px 0;color:#a7cbd0;font-size:12px}
+.stats strong{color:var(--cyan);font-size:19px;display:block;margin-bottom:3px}
+.panel{background:var(--panel);border:1px solid rgba(112,239,255,.18);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 80px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.04)}
+.panel h3{font-size:19px;font-weight:600;text-align:center;margin:0 0 6px;color:#e8fcff}
+.panel .hint{text-align:center;color:#8baeb4;font-size:12px;margin:0 0 22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;color:#b9d5d9}
+input,textarea{width:100%;border:1px solid rgba(125,215,226,.2);background:rgba(0,8,12,.62);color:#efffff;border-radius:13px;padding:13px 14px;outline:none}
+input:focus,textarea:focus{border-color:rgba(112,239,255,.7);box-shadow:0 0 0 3px rgba(112,239,255,.08)}
+textarea{resize:vertical;min-height:90px}
+.symbols{display:flex;gap:9px;flex-wrap:wrap}
+.symbol{width:44px;height:44px;border-radius:13px;border:1px solid rgba(112,239,255,.18);background:rgba(0,8,12,.5);font-size:21px}
+.symbol.active{border-color:var(--cyan);background:rgba(40,190,210,.16);box-shadow:0 0 18px rgba(75,220,255,.2)}
+.primary{border:0;border-radius:14px;padding:14px 20px;background:linear-gradient(110deg,#72f0ff,#8dffd1);color:#032027;font-weight:800;letter-spacing:.04em;box-shadow:0 8px 30px rgba(74,220,235,.18)}
+.fullbtn{width:100%;margin-top:17px}
+.note{font-size:11px;color:#799da4;line-height:1.7;margin:13px 0 0;text-align:center}
+.gallery{margin-top:38px}
+.gallery-head{text-align:center;margin-bottom:18px}
+.gallery-head h3{font-family:Georgia,serif;font-weight:400;font-size:29px;margin:0 0 7px}
+.gallery-head p{font-size:12px;color:#8eafb5;margin:0}
+.contributions{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.contribution{border:1px solid rgba(112,239,255,.14);background:rgba(5,22,28,.7);border-radius:17px;padding:17px;min-height:116px}
+.contribution .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.contribution .icon{font-size:23px;filter:drop-shadow(0 0 8px rgba(112,239,255,.6))}
+.contribution strong{font-size:14px;color:#dffbff}
+.contribution p{font-size:12px;line-height:1.65;color:#9dbbc0;margin:0;overflow-wrap:anywhere}
+.empty{text-align:center;color:#789ba2;padding:24px;font-size:13px;border:1px dashed rgba(112,239,255,.18);border-radius:16px}
+.music{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;align-items:center;gap:9px;background:rgba(4,22,28,.88);border:1px solid rgba(112,239,255,.35);border-radius:18px;padding:9px 12px;box-shadow:0 8px 35px #0008}
+.music button{border:0;background:transparent;color:#dffaff;font-size:19px;padding:4px}
+.music .music-title{font-size:11px;color:#b7dce1;max-width:115px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music .music-small{font-size:9px;color:#729ca4}
+.music-tools{display:flex;gap:5px;border-left:1px solid #ffffff20;padding-left:7px}
+.music-tools button{font-size:13px}
+footer{padding-bottom:70px;text-align:center;color:#587b83;font-size:10px;letter-spacing:.12em;margin-top:48px}
+.founder-link{margin-top:14px;background:none;border:0;color:#587b83;font-size:10px;text-decoration:underline;padding:8px}
+.del{margin-left:auto;background:none;border:0;color:#789ba2;font-size:14px}
+[hidden]{display:none!important}
+#snow{position:fixed;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#dffcff;color:#032027;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:700;z-index:10;display:none;max-width:90%;text-align:center}
+@media(max-width:600px){header{padding:16px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.tree-wrap{height:58vh;min-height:390px}.stats{gap:22px}.music{right:10px;bottom:10px}.music .music-title{max-width:90px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="snow" aria-hidden="true"></canvas><div class="aurora"></div>
+<header><div class="brand">SEDRA ✦</div><button class="pill" id="musicTop">♫ Christmas music</button></header>
+<main>
+<section class="hero">
+ <div class="eyebrow">A little universe made together</div>
+ <h1>SEDRA</h1>
+ <p class="sub">A Tree Built by Friends</p>
+</section>
+<div class="tree-wrap"><canvas id="tree"></canvas><div class="tree-caption">EVERY LIGHT HAS A STORY</div></div>
+<section class="foundation">
+ <h2>A tree built by friends.</h2>
+ <p>Every light has a name. Every branch holds an idea. Together, our little lights create something beautiful that everyone can see.</p>
+ <div class="founder">FOUNDED BY SEDRA · THE ORIGINAL SPARK</div>
+ <div class="stats"><div><strong id="count">0</strong>Lights added</div><div><strong>∞</strong>Ideas to share</div></div>
+</section>
+<section class="panel" id="add">
+ <h3>Add Your Light ✨</h3><p class="hint">Leave an idea, a wish, or a little piece of yourself in the tree.</p>
+ <form id="ideaForm">
+  <div class="form-grid">
+   <div class="field"><label for="friendName">Your name</label><input id="friendName" maxlength="32" placeholder="Write your name" required></div>
+   <div class="field"><label>Your symbol</label><div class="symbols" id="symbols">
+    <button type="button" class="symbol active" data-symbol="🦋">🦋</button><button type="button" class="symbol" data-symbol="⭐">⭐</button><button type="button" class="symbol" data-symbol="🌸">🌸</button><button type="button" class="symbol" data-symbol="💎">💎</button><button type="button" class="symbol" data-symbol="✨">✨</button><button type="button" class="symbol" data-symbol="❄️">❄️</button>
+   </div></div>
+   <div class="field full"><label for="idea">Your idea or message</label><textarea id="idea" maxlength="220" placeholder="What would you like to add to our tree?" required></textarea></div>
+  </div>
+  <button class="primary fullbtn" type="submit">ADD YOUR LIGHT TO THE TREE ✨</button>
+  <p class="note" id="storageNote">Your light is shared: everyone who opens the tree can see it.</p>
+ </form>
+</section>
+<section class="gallery"><div class="gallery-head"><h3>Our Growing Lights</h3><p>Every friend leaves a light behind.</p></div><div class="contributions" id="contributions"><div class="empty">The first lights are waiting to be added…</div></div></section>
+<footer>AN IDEA FOUNDED BY SEDRA · MADE BRIGHTER TOGETHER<br><button type="button" class="founder-link" id="founderBtn" hidden>Founder</button></footer>
+</main>
+<div class="music" aria-label="Music player">
+ <button id="playBtn" title="Play or pause">▶</button>
+ <div><div class="music-title" id="trackName">Christmas music</div><div class="music-small" id="musicStatus">Music player</div></div>
+ <div class="music-tools"><button id="prevBtn" title="Previous">|◀</button><button id="nextBtn" title="Next">▶|</button><button id="addSongBtn" title="Add songs (founder)" hidden>＋♫</button><button id="delSongBtn" title="Delete this song (founder)" hidden>🗑</button></div>
+</div>
+<input type="file" id="songFiles" accept="audio/*" multiple hidden>
+<audio id="audio" preload="metadata"></audio>
+<div class="toast" id="toast"></div>
+<script>
+// Public project URL and anon key (safe to publish: database rules limit what they can do).
+const SUPABASE_URL = "https://vxmezmaspoekmgkmfivf.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZ4bWV6bWFzcG9la21na21maXZmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNzY1OTQsImV4cCI6MjExMzk1MjU5NH0.YkML8DHVTEZ6GTxL-uUjsUI1TOINaxvhOSKqFJFRZo8";
+const TABLE = "cedra_lights";
+
+const treeCanvas=document.getElementById("tree"),ctx=treeCanvas.getContext("2d");
+const sky=document.getElementById("sky"),sctx=sky.getContext("2d");
+let W=0,H=0,particles=[],stars=[],selectedSymbol="🦋",lights=[];
+const rnd=(a,b)=>Math.random()*(b-a)+a;
+const DPR=Math.min(devicePixelRatio||1,1.5),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const snow=$$("snow"),nctx=snow.getContext("2d"),base=document.createElement("canvas"),bctx=base.getContext("2d");
+function $$(id){return document.getElementById(id)}
+function sprite(size,paint){const c=document.createElement("canvas");c.width=c.height=size;const g=c.getContext("2d");g.translate(size/2,size/2);paint(g,size/2);return c}
+const glowDot=color=>sprite(32,(g,r)=>{const q=g.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,"#fff");q.addColorStop(.25,color);q.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=q;g.fillRect(-r,-r,r*2,r*2)});
+const mintDot=glowDot("rgba(60,235,215,.75)"),goldDot=glowDot("rgba(255,220,130,.8)");
+// snowflake shapes: two soft flakes + four different six-arm crystals, painted once then reused
+const soft=a=>sprite(32,(g,r)=>{const q=g.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,`rgba(255,255,255,${a})`);q.addColorStop(.45,`rgba(230,246,255,${a*.6})`);q.addColorStop(1,"rgba(230,246,255,0)");g.fillStyle=q;g.fillRect(-r,-r,r*2,r*2)});
+const crystal=branches=>sprite(64,g=>{g.strokeStyle="#f4fbff";g.lineCap="round";g.shadowColor="rgba(190,235,255,.9)";g.shadowBlur=3;
+ for(let i=0;i<6;i++){g.save();g.rotate(i*Math.PI/3);g.lineWidth=2.2;g.beginPath();g.moveTo(0,0);g.lineTo(0,-28);
+  for(const [at,len] of branches){g.moveTo(0,-at);g.lineTo(-len*.8,-at-len*.6);g.moveTo(0,-at);g.lineTo(len*.8,-at-len*.6)}g.stroke();g.restore()}});
+const flakeArt=[soft(.95),soft(.7),crystal([[16,10]]),crystal([[11,8],[20,7]]),crystal([[9,6],[17,9],[24,4]]),crystal([[20,11]])];
+let flakes=[],vw=0,vh=0;
+function newFlake(anywhere){const depth=Math.random(),isCrystal=Math.random()<.22;
+ return{art:flakeArt[isCrystal?2+Math.floor(Math.random()*4):Math.floor(Math.random()*2)],
+  x:rnd(0,vw),y:anywhere?rnd(0,vh):-20,size:isCrystal?7+depth*11:2.5+depth*6,vy:14+depth*34+rnd(0,8),drift:rnd(-8,8),
+  sway:rnd(6,26),sf:rnd(.3,1.1),p:rnd(0,6.28),a:rnd(0,6.28),va:isCrystal?rnd(-.6,.6):0,alpha:.35+depth*.55}}
+function resize(){
+ const r=treeCanvas.getBoundingClientRect(),widthChanged=innerWidth!==vw;
+ // phones fire resize while scrolling (address bar); only rebuild when really needed
+ if(!widthChanged&&Math.abs(innerHeight-vh)<120)return;
+ vw=innerWidth;vh=innerHeight;W=r.width;H=r.height;
+ for(const [c,g,w,h] of [[treeCanvas,ctx,W,H],[base,bctx,W,H],[sky,sctx,vw,vh],[snow,nctx,vw,vh]]){c.width=w*DPR;c.height=h*DPR;g.setTransform(DPR,0,0,DPR,0,0)}
+ makeParticles();makeStars();
+ flakes=Array.from({length:Math.min(110,Math.floor(vw*vh/4800))},()=>newFlake(true));
+ if(calm){drawSnow(0);drawTree(0)}
+}
+function makeParticles(){
+ particles=[];const cx=W/2,top=H*.08,foot=H*.82;
+ const add=(x,y,gold,size)=>({x,y,gold,size,p:rnd(0,6.28),s:rnd(.6,2)});
+ // the tree body is painted once; only a few hundred lights twinkle on top
+ bctx.clearRect(0,0,W,H);
+ const halo=bctx.createRadialGradient(cx,foot,2,cx,foot,W*.48);halo.addColorStop(0,"rgba(20,224,201,.13)");halo.addColorStop(1,"rgba(0,0,0,0)");bctx.fillStyle=halo;bctx.fillRect(0,0,W,H);
+ const n=Math.min(2200,Math.floor(W*H/100));
+ for(let i=0;i<n;i++){const y=top+Math.pow(Math.random(),.83)*(foot-top),R=(y-top)*.39+5,a=rnd(0,6.28),d=Math.sqrt(Math.random())*R,z=rnd(2.5,7);
+  bctx.globalAlpha=rnd(.25,.8);bctx.drawImage(mintDot,cx+Math.cos(a)*d-z/2,y+Math.sin(a)*d*.16-z/2,z,z)}
+ bctx.globalAlpha=1;
+ for(let i=0;i<220;i++){const y=top+Math.random()*(foot-top),R=(y-top)*.39+5,a=rnd(0,6.28),d=Math.sqrt(Math.random())*R;particles.push(add(cx+Math.cos(a)*d,y+Math.sin(a)*d*.16,false,rnd(4,10)))}
+ for(let i=0;i<260;i++){const t=i/260,y=top+t*(foot-top),R=(y-top)*.39+4,a=t*Math.PI*23;particles.push(add(cx+Math.cos(a)*R,y+Math.sin(a)*R*.16,true,rnd(5,10)))}
+}
+function makeStars(){sctx.clearRect(0,0,vw,vh);sctx.fillStyle="#a9f7ff";
+ for(let i=0,n=Math.floor(vw*vh/4000);i<n;i++){sctx.globalAlpha=rnd(.15,.7);sctx.beginPath();sctx.arc(rnd(0,vw),rnd(0,vh),rnd(.4,1.3),0,6.28);sctx.fill()}
+ sctx.globalAlpha=1}
+let treeVisible=true,last=0,treeLast=0;
+new IntersectionObserver(e=>treeVisible=e[0].isIntersecting).observe(treeCanvas);
+function drawTree(t){
+ ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0,W,H);
+ for(const p of particles){const tw=.55+.45*Math.sin(t*p.s+p.p);ctx.globalAlpha=tw;ctx.drawImage(p.gold?goldDot:mintDot,p.x-p.size/2,p.y-p.size/2,p.size,p.size)}
+ ctx.globalAlpha=1;
+ const sx=W/2,sy=H*.075;ctx.drawImage(mintDot,sx-38,sy-38,76,76);
+ ctx.save();ctx.translate(sx,sy);ctx.rotate(Math.sin(t*.4)*.08);ctx.fillStyle="#bafaff";ctx.beginPath();
+ for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?8:18;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore();
+ lights.forEach((l,i)=>{const a=t*.18+l.phase;ctx.globalAlpha=.7+.3*Math.sin(t*2+i);ctx.font=`${l.size}px serif`;ctx.fillText(l.symbol,W/2+Math.cos(a)*l.radius,H*.38+Math.sin(a*.8)*l.radius*.35)});
+ ctx.globalAlpha=1;
+}
+function drawSnow(dt,t=0){
+ nctx.clearRect(0,0,vw,vh);
+ const wind=Math.sin(t*.17)*9+Math.sin(t*.07)*6;
+ flakes.forEach((f,i)=>{
+  f.y+=f.vy*dt;f.x+=(f.drift+wind+Math.cos(t*f.sf+f.p)*f.sway)*dt;f.a+=f.va*dt;
+  if(f.y>vh+20){flakes[i]=newFlake(false);return}
+  if(f.x<-25)f.x=vw+20;else if(f.x>vw+25)f.x=-20;
+  nctx.globalAlpha=f.alpha;
+  if(f.va){nctx.save();nctx.translate(f.x,f.y);nctx.rotate(f.a);nctx.drawImage(f.art,-f.size/2,-f.size/2,f.size,f.size);nctx.restore()}
+  else nctx.drawImage(f.art,f.x-f.size/2,f.y-f.size/2,f.size,f.size);
+ });
+ nctx.globalAlpha=1;
+}
+function draw(now){
+ requestAnimationFrame(draw);
+ if(now-last<30)return; // about 30 frames a second is enough and saves battery
+ const dt=Math.min((now-last)/1000,.05),t=now/1000;last=now;
+ drawSnow(dt,t);
+ if(treeVisible&&now-treeLast>60){treeLast=now;drawTree(t)}
+}
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.style.display="block";clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display="none",3000)}
+let shownKey="",founderCode="",lastItems=[];
+function render(items){
+ lastItems=items;
+ const key=JSON.stringify([items.map(x=>x.id),!!founderCode]);
+ if(key===shownKey)return;shownKey=key;
+ document.getElementById("count").textContent=items.length;
+ const box=document.getElementById("contributions");
+ if(!items.length){box.innerHTML='<div class="empty">The first lights are waiting to be added…</div>';lights=[];return}
+ box.innerHTML=items.slice().reverse().map(x=>`<article class="contribution"><div class="top"><span class="icon">${escapeHTML(x.symbol||"✨")}</span><strong dir="auto">${escapeHTML(x.name)}</strong>${founderCode?`<button class="del" data-id="${Number(x.id)}" title="Delete">✕</button>`:""}</div><p dir="auto">${escapeHTML(x.idea)}</p></article>`).join("");
+ lights=items.slice(-150).map((x,i)=>({symbol:x.symbol||"✨",phase:i*2.399,radius:rnd(20,Math.min(W*.32,130)),size:rnd(13,19)}));
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function dbRequest(path,options={}){
+ const res=await fetch(SUPABASE_URL+"/rest/v1/"+path,{...options,headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json",...(options.headers||{})}});
+ if(!res.ok)throw new Error(await res.text());const text=await res.text();return text?JSON.parse(text):[];
+}
+async function loadItems(){
+ try{render((await dbRequest(TABLE+"?select=id,name,idea,symbol&order=id.desc&limit=1000")).reverse())}
+ catch(e){console.warn(e);toast("Could not load the lights. Check your connection.")}
+}
+document.getElementById("symbols").addEventListener("click",e=>{const b=e.target.closest("button[data-symbol]");if(!b)return;selectedSymbol=b.dataset.symbol;document.querySelectorAll(".symbol").forEach(x=>x.classList.toggle("active",x===b))});
+document.getElementById("ideaForm").addEventListener("submit",async e=>{
+ e.preventDefault();const item={name:document.getElementById("friendName").value.trim(),idea:document.getElementById("idea").value.trim(),symbol:selectedSymbol};
+ if(!item.name||!item.idea)return;
+ const btn=e.submitter;btn.disabled=true;btn.textContent="ADDING YOUR LIGHT…";
+ try{
+  await dbRequest(TABLE,{method:"POST",body:JSON.stringify(item)});await loadItems();toast("Your light has joined the shared tree ✨");
+  document.getElementById("idea").value="";document.getElementById("friendName").value="";
+ }catch(err){console.error(err);toast("Could not save your idea. Check the database settings.")}
+ finally{btn.disabled=false;btn.textContent="ADD YOUR LIGHT TO THE TREE ✨"}
+});
+
+// Music: the founder uploads songs; every visitor hears the same playlist.
+// Browsers block autoplay, so music starts on the visitor's first tap.
+const $=id=>document.getElementById(id);
+const audio=$("audio"),songFiles=$("songFiles");
+let playlist=[],track=0,userStopped=false;
+function updateMusic(){$("trackName").textContent=playlist[track]?.name||"Christmas music";$("musicStatus").textContent=!playlist.length?"No songs yet":audio.paused?"Tap ▶ to listen":"Now playing";$("playBtn").textContent=audio.paused?"▶":"Ⅱ"}
+function play(){if(!playlist.length){toast("No songs yet. The founder will add them soon 🎄");return}audio.play().then(updateMusic).catch(()=>toast("Tap ▶ to start the music."))}
+function toggle(){if(audio.paused){userStopped=false;play()}else{userStopped=true;audio.pause()}}
+function loadTrack(i,autoplay=false){if(!playlist.length)return;track=(i+playlist.length)%playlist.length;audio.src=playlist[track].url;updateMusic();if(autoplay)play()}
+async function loadSongs(){
+ try{
+  const rows=await dbRequest("cedra_songs?select=id,name,path&order=id.asc");
+  const current=playlist[track]?.id;
+  playlist=rows.map(r=>({...r,url:SUPABASE_URL+"/storage/v1/object/public/cedra-songs/"+encodeURIComponent(r.path)}));
+  const i=playlist.findIndex(p=>p.id===current);
+  if(i>=0)track=i;
+  else if(playlist.length)loadTrack(0);
+  else{track=0;audio.pause();audio.removeAttribute("src")}
+  updateMusic();
+ }catch(e){console.warn(e)}
+}
+$("musicTop").onclick=toggle;$("playBtn").onclick=toggle;
+$("nextBtn").onclick=()=>loadTrack(track+1,true);
+$("prevBtn").onclick=()=>loadTrack(track-1,true);
+audio.addEventListener("play",updateMusic);audio.addEventListener("pause",updateMusic);audio.addEventListener("ended",()=>loadTrack(track+1,true));
+document.addEventListener("click",e=>{if(e.target.closest("button,input,textarea,label,.music"))return;if(!userStopped&&audio.paused&&playlist.length)audio.play().then(updateMusic).catch(()=>{})});
+
+// Founder mode: the code is checked on the server, never stored in this file.
+async function founderCall(body){
+ const res=await fetch(SUPABASE_URL+"/functions/v1/founder",{method:"POST",headers:{"Content-Type":"application/json",apikey:SUPABASE_ANON_KEY},body:JSON.stringify({...body,code:founderCode})});
+ if(!res.ok)throw new Error(res.status);return res.json();
+}
+function setFounder(code){founderCode=code;$("addSongBtn").hidden=$("delSongBtn").hidden=!code;$("founderBtn").textContent=code?"Exit founder mode":"Founder";render(lastItems)}
+async function enterFounder(code){
+ founderCode=code;
+ try{await founderCall({action:"check"});try{localStorage.setItem("cedra_founder",code)}catch{}setFounder(code);toast("Founder mode ✨")}
+ catch(e){founderCode="";if(e.message==="401"){try{localStorage.removeItem("cedra_founder")}catch{}toast("Wrong code.")}else toast("Could not reach the server.")}
+}
+$("founderBtn").onclick=()=>{
+ if(founderCode){try{localStorage.removeItem("cedra_founder")}catch{}setFounder("");return}
+ const code=prompt("Founder code");if(code)enterFounder(code.trim().toLowerCase());
+};
+$("addSongBtn").onclick=()=>songFiles.click();
+songFiles.addEventListener("change",async()=>{
+ let done=0,failed=0;const files=[...songFiles.files];songFiles.value="";
+ for(const file of files){
+  if(file.size>20*1024*1024){failed++;continue}
+  toast("Uploading "+(done+failed+1)+" / "+files.length+"…");
+  try{
+   const ext=file.name.split(".").pop();
+   const {path,signedUrl}=await founderCall({action:"sign",ext});
+   const up=await fetch(signedUrl,{method:"PUT",headers:{"Content-Type":file.type||"audio/mpeg"},body:file});
+   if(!up.ok)throw new Error(await up.text());
+   await founderCall({action:"add",path,name:file.name.replace(/\.[^.]+$/,"")});done++;
+  }catch(e){console.error(e);failed++}
+ }
+ await loadSongs();toast(done+" song(s) added"+(failed?", "+failed+" failed (max 20 MB each)":" for everyone 🎄"));
+});
+$("delSongBtn").onclick=async()=>{const s=playlist[track];if(!s||!confirm("Delete “"+s.name+"” for everyone?"))return;try{await founderCall({action:"deleteSong",id:s.id});audio.pause();await loadSongs()}catch(e){toast("Could not delete.")}};
+$("contributions").addEventListener("click",async e=>{const b=e.target.closest(".del");if(!b||!confirm("Delete this light?"))return;try{await founderCall({action:"deleteLight",id:b.dataset.id});await loadItems()}catch(err){toast("Could not delete.")}});
+
+window.addEventListener("resize",resize);
+resize();loadItems();loadSongs();if(!calm)requestAnimationFrame(draw);
+setInterval(()=>{if(!document.hidden){loadItems();loadSongs()}},15000);
+// Admin controls exist only on the admin link (…/?admin). The server still checks the code.
+if(new URLSearchParams(location.search).has("admin")){
+ $("founderBtn").hidden=false;
+ try{const saved=localStorage.getItem("cedra_founder");if(saved)enterFounder(saved)}catch{}
+}
+</script>
+</body>
+</html>
